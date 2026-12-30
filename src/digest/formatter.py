@@ -233,6 +233,19 @@ def sentiment_block(sentiment_data: dict) -> str:
     return "\n".join(lines)
 
 
+def crowd_sentiment_block(rows: list[dict], note: str | None) -> str:
+    """Per-asset crowd sentiment lines; empty when there is nothing to say."""
+    if not rows and not note:
+        return ""
+    lines = [f"\n  {bold('Crowd sentiment')} {italic('public posts, 0-100, AssetFeed')}"]
+    for row in rows:
+        value = f"{row['value']}/100"
+        lines.append(f"  {esc(row['symbol'])}: {code(value)} {esc(row['label'])} (as of {esc(row['as_of'])})")
+    if note:
+        lines.append(f"  {esc(note)}")
+    return "\n".join(lines)
+
+
 def session_block(session_name: str, data: dict[str, dict]) -> str:
     """Format session performance block."""
     if not data:

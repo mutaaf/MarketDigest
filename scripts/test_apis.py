@@ -107,6 +107,19 @@ def test_newsapi():
         return False
 
 
+def test_assetfeed():
+    print("\n--- AssetFeed ---")
+    settings = get_settings()
+    if not settings.api_keys.assetfeed:
+        print("  SKIPPED: No API key configured")
+        return None
+    from src.fetchers.assetfeed_fetcher import AssetFeedFetcher
+
+    rows, note = AssetFeedFetcher(settings.api_keys.assetfeed).get_crowd_sentiment()
+    print(f"  Assets with data: {len(rows)}" + (f" ({note})" if note else ""))
+    return bool(rows)
+
+
 def test_feargreed():
     print("\n--- Fear & Greed Index ---")
     try:
@@ -134,6 +147,7 @@ def main():
         "Finnhub": test_finnhub(),
         "FRED": test_fred(),
         "NewsAPI": test_newsapi(),
+        "AssetFeed": test_assetfeed(),
         "Fear & Greed": test_feargreed(),
     }
 
