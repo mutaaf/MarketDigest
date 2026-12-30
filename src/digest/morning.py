@@ -10,6 +10,7 @@ from src.digest.formatter import (
     code,
     commodity_line,
     comprehensive_event_line,
+    crowd_sentiment_block,
     custom_section_block,
     earnings_line,
     esc,
@@ -251,6 +252,12 @@ def build_morning_digest(builder: DigestBuilder, mode: str = "facts", out_data: 
                 dxy_price = dxy['price']
                 dxy_chg = dxy.get('change_pct', 0) or 0
                 parts.append(f"\n  DXY: {code(f'{dxy_price:.2f}')}  {change_indicator(dxy_chg)}")
+
+            # Optional per-asset crowd sentiment: shown only, kept out of digest_data
+            if builder.assetfeed:
+                crowd = crowd_sentiment_block(*builder.assetfeed.get_crowd_sentiment())
+                if crowd:
+                    parts.append(crowd)
 
             if analyzer:
                 analysis = analyzer.analyze_section("sentiment", sentiment, context=digest_data)

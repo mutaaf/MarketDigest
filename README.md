@@ -376,6 +376,7 @@ Everything else is optional — add keys later to unlock more data. (API keys ar
 | **Finnhub** | No | Free (60 calls/min) | Earnings dates, economic events | [Sign up](https://finnhub.io) |
 | **FRED** | No | Free (unlimited) | Fed rate, GDP, inflation, unemployment | [Get key](https://fred.stlouisfed.org/docs/api/api_key.html) |
 | **NewsAPI** | No | Free (100 calls/day) | Financial news headlines | [Sign up](https://newsapi.org) |
+| **AssetFeed** | No | Needs a key | Crowd sentiment per asset from public posts (morning digest, last 7 days, information only) | [API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=marketdigest) |
 | **Alpha Vantage** | No | Free (25 calls/day) | Historical options data, IV surface | [Sign up](https://www.alphavantage.co/support/#api-key) |
 | **Unusual Whales** | No | Paid | Institutional flow, dark pool, sweep alerts | [Sign up](https://unusualwhales.com) |
 | **Claude / ChatGPT / Gemini** | No | Varies (has free tiers) | AI-written commentary on digests | [Anthropic](https://console.anthropic.com) / [OpenAI](https://platform.openai.com) / [Google](https://aistudio.google.com) |

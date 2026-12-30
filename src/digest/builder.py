@@ -7,6 +7,7 @@ from src.analysis.sentiment import compute_composite_sentiment
 from src.analysis.session_tracker import get_overnight_recap
 from src.analysis.technicals import full_analysis
 from src.cache.manager import cache
+from src.fetchers.assetfeed_fetcher import AssetFeedFetcher
 from src.fetchers.feargreed_fetcher import FearGreedFetcher
 from src.fetchers.finnhub_fetcher import FinnhubFetcher
 from src.fetchers.fred_fetcher import FREDFetcher
@@ -29,6 +30,9 @@ class DigestBuilder:
         self.fred = FREDFetcher() if self.settings.has_api_key("fred") else None
         self.newsapi = NewsAPIFetcher() if self.settings.has_api_key("newsapi") else None
         self.fg = FearGreedFetcher()
+        self.assetfeed = (
+            AssetFeedFetcher(self.settings.api_keys.assetfeed) if self.settings.has_api_key("assetfeed") else None
+        )
 
     # ── Price Data ──────────────────────────────────────────────
 
